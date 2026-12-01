@@ -6,8 +6,8 @@ function reset-ws --description 'ワークスペースを初期化して .bazelr
     git submodule foreach --recursive 'git reset --hard && git clean -fdx && git lfs pull' && \
     printf '%s\n' \
         "build --disk_cache=$HOME/bazel_disk_cache" \
-        'build --experimental_disk_cache_gc_max_size=50G' \
-        'build --experimental_disk_cache_gc_max_age=14d' \
+        'build --experimental_disk_cache_gc_max_size=20G' \
+        'build --experimental_disk_cache_gc_max_age=7d' \
         'build --incompatible_strict_action_env' \
         'build --jobs=64' \
         'build --local_resources=cpu=HOST_CPUS' \
